@@ -1,0 +1,14 @@
+{
+  "meta.title": "Checkbox",
+  "meta.description": "Boolean selection control with indeterminate, label slot and disabled state.",
+  "props.modelValue": "Checked state.",
+  "props.label": "Label text.",
+  "props.indeterminate": "Indeterminate state.",
+  "props.disabled": "Whether interaction is disabled.",
+  "props.id": "Native id.",
+  "props.name": "Native name.",
+  "events.update:modelValue": "Emitted when the checked state changes.",
+  "events.change": "State after user interaction.",
+  "slots.default": "Custom label content.",
+  "examples.BasicDemo": "Basic usage"
+}

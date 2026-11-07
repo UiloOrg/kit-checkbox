@@ -1,0 +1,121 @@
+<script setup lang="ts">
+import { onMounted, ref, watch } from 'vue';
+
+import type { Emits, Props, Slots } from './checkbox.types';
+
+const props = withDefaults(defineProps<Props>(), {
+  modelValue: false,
+  label: '',
+  indeterminate: false,
+  disabled: false,
+});
+
+const emit = defineEmits<Emits>();
+defineSlots<Slots>();
+
+const input = ref<HTMLInputElement>();
+
+const syncIndeterminate = (): void => {
+  if (input.value) input.value.indeterminate = props.indeterminate;
+};
+
+watch(() => props.indeterminate, syncIndeterminate);
+onMounted(syncIndeterminate);
+
+const onChange = (event: Event): void => {
+  const checked = (event.target as HTMLInputElement).checked;
+  emit('update:modelValue', checked);
+  emit('change', checked);
+};
+</script>
+
+<template>
+  <label class="u-checkbox" :class="{ 'is-disabled': disabled }">
+    <input
+      :id="id"
+      ref="input"
+      class="u-checkbox__input"
+      type="checkbox"
+      :name="name"
+      :checked="modelValue"
+      :disabled="disabled"
+      @change="onChange"
+    />
+    <span class="u-checkbox__box" aria-hidden="true" />
+    <span v-if="label || $slots.default" class="u-checkbox__label">
+      <slot>{{ label }}</slot>
+    </span>
+  </label>
+</template>
+
+<style scoped>
+.u-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uilo-space-2);
+  color: var(--uilo-color-text-primary);
+  font-family: var(--uilo-font-sans);
+  font-size: var(--uilo-font-size-13);
+  line-height: var(--uilo-line-height-body);
+  cursor: pointer;
+}
+
+.u-checkbox.is-disabled {
+  color: var(--uilo-color-text-muted);
+  cursor: not-allowed;
+}
+
+.u-checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.u-checkbox__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--uilo-color-border-input);
+  border-radius: var(--uilo-radius-sm);
+  background: var(--uilo-color-bg-surface);
+  transition:
+    background-color var(--uilo-duration-fast) var(--uilo-ease-out),
+    border-color var(--uilo-duration-fast) var(--uilo-ease-out);
+}
+
+.u-checkbox__input:checked + .u-checkbox__box,
+.u-checkbox__input:indeterminate + .u-checkbox__box {
+  border-color: var(--uilo-color-action-primary);
+  background: var(--uilo-color-action-primary);
+}
+
+.u-checkbox__input:checked + .u-checkbox__box::after {
+  width: 8px;
+  height: 4px;
+  border-left: 1.5px solid var(--uilo-color-action-primary-fg);
+  border-bottom: 1.5px solid var(--uilo-color-action-primary-fg);
+  content: '';
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.u-checkbox__input:indeterminate + .u-checkbox__box::after {
+  width: 8px;
+  height: 1.5px;
+  background: var(--uilo-color-action-primary-fg);
+  content: '';
+}
+
+.u-checkbox__input:focus-visible + .u-checkbox__box {
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
+  outline-offset: var(--uilo-focus-ring-offset);
+}
+
+.u-checkbox.is-disabled .u-checkbox__box {
+  background: var(--uilo-color-bg-subtle);
+  border-color: var(--uilo-color-border-default);
+}
+</style>
