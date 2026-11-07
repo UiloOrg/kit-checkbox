@@ -6,7 +6,6 @@ Boolean selection control with indeterminate, label slot and disabled state.
 
 - Category：Form
 - Since：0.1.0
-- Docs：[checkbox](../../../docs/en/components/checkbox.md)
 
 ## Install
 
@@ -52,26 +51,26 @@ const accepted = ref(true);
 
 ### Props
 
-| Prop             | Type      | Default | Description                      |
-| ---------------- | --------- | ------- | -------------------------------- |
-| `modelValue?`    | `boolean` | `false` | Checked state.                   |
-| `label?`         | `string`  | `—`     | Label text.                      |
-| `indeterminate?` | `boolean` | `false` | Indeterminate state.             |
-| `disabled?`      | `boolean` | `false` | Whether interaction is disabled. |
-| `id?`            | `string`  | `—`     | Native id.                       |
-| `name?`          | `string`  | `—`     | Native name.                     |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `modelValue?` | `boolean` | `false` | Checked state. |
+| `label?` | `string` | `—` | Label text. |
+| `indeterminate?` | `boolean` | `false` | Indeterminate state. |
+| `disabled?` | `boolean` | `false` | Whether interaction is disabled. |
+| `id?` | `string` | `—` | Native id. |
+| `name?` | `string` | `—` | Native name. |
 
 ### Events
 
-| Event               | Payload            | Description                             |
-| ------------------- | ------------------ | --------------------------------------- |
+| Event | Payload | Description |
+| --- | --- | --- |
 | `update:modelValue` | `[value: boolean]` | Emitted when the checked state changes. |
-| `change`            | `[value: boolean]` | State after user interaction.           |
+| `change` | `[value: boolean]` | State after user interaction. |
 
 ### Slots
 
-| Slot      | Description           |
-| --------- | --------------------- |
+| Slot | Description |
+| --- | --- |
 | `default` | Custom label content. |
 
 ## Examples

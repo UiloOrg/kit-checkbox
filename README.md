@@ -6,7 +6,6 @@
 
 - 分类：表单
 - 起始版本：0.1.0
-- 文档：[checkbox](../../../docs/components/checkbox.md)
 
 ## 安装
 
@@ -52,26 +51,26 @@ const accepted = ref(true);
 
 ### 属性
 
-| 属性             | 类型      | 默认值  | 说明        |
-| ---------------- | --------- | ------- | ----------- |
-| `modelValue?`    | `boolean` | `false` | 选中状态。  |
-| `label?`         | `string`  | `—`     | 标签文本。  |
-| `indeterminate?` | `boolean` | `false` | 半选状态。  |
-| `disabled?`      | `boolean` | `false` | 是否禁用。  |
-| `id?`            | `string`  | `—`     | 原生 id。   |
-| `name?`          | `string`  | `—`     | 原生 name。 |
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `modelValue?` | `boolean` | `false` | 选中状态。 |
+| `label?` | `string` | `—` | 标签文本。 |
+| `indeterminate?` | `boolean` | `false` | 半选状态。 |
+| `disabled?` | `boolean` | `false` | 是否禁用。 |
+| `id?` | `string` | `—` | 原生 id。 |
+| `name?` | `string` | `—` | 原生 name。 |
 
 ### 事件
 
-| 事件                | 参数               | 说明               |
-| ------------------- | ------------------ | ------------------ |
-| `update:modelValue` | `[value: boolean]` | 选中状态变化。     |
-| `change`            | `[value: boolean]` | 用户操作后的状态。 |
+| 事件 | 参数 | 说明 |
+| --- | --- | --- |
+| `update:modelValue` | `[value: boolean]` | 选中状态变化。 |
+| `change` | `[value: boolean]` | 用户操作后的状态。 |
 
 ### 插槽
 
-| 插槽      | 说明             |
-| --------- | ---------------- |
+| 插槽 | 说明 |
+| --- | --- |
 | `default` | 自定义标签内容。 |
 
 ## 示例
