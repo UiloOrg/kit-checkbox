@@ -93,7 +93,7 @@ const onChange = (event: Event): void => {
   background: var(--uilo-color-action-primary);
 }
 
-.u-checkbox__input:checked + .u-checkbox__box::after {
+:where(.u-checkbox__input:checked) + .u-checkbox__box::after {
   width: 8px;
   height: 4px;
   border-left: 1.5px solid var(--uilo-color-action-primary-fg);
@@ -102,7 +102,7 @@ const onChange = (event: Event): void => {
   transform: translateY(-1px) rotate(-45deg);
 }
 
-.u-checkbox__input:indeterminate + .u-checkbox__box::after {
+:where(.u-checkbox__input:indeterminate) + .u-checkbox__box::after {
   width: 8px;
   height: 1.5px;
   background: var(--uilo-color-action-primary-fg);
