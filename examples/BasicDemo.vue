@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-import { UCheckbox } from '../src';
+import { UCheckbox } from '@uilo/kit-checkbox';
 
 const accepted = ref(true);
 </script>
