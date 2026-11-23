@@ -6,17 +6,12 @@
 
 - 分类：表单
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-checkbox](https://github.com/UiloOrg/kit-checkbox)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-checkbox
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-checkbox/style.css';
 ```
 
 ## 使用
@@ -34,8 +29,11 @@ const accepted = ref(true);
   <div class="demo">
     <UCheckbox v-model="accepted" label="我已阅读并同意开发者协议" />
     <UCheckbox v-model="accepted">自定义插槽标签</UCheckbox>
+    <UCheckbox :model-value="false" label="未选中" />
     <UCheckbox :model-value="false" indeterminate label="部分选中" />
-    <UCheckbox :model-value="true" disabled label="不可修改" />
+    <UCheckbox :model-value="true" disabled label="禁用已选中" />
+    <UCheckbox :model-value="false" disabled label="禁用未选中" />
+    <UCheckbox :model-value="false" disabled indeterminate label="禁用部分选中" />
   </div>
 </template>
 
@@ -46,6 +44,10 @@ const accepted = ref(true);
 }
 </style>
 ```
+
+## 示例
+
+- `BasicDemo.vue`：基础用法
 
 ## API
 
@@ -72,7 +74,3 @@ const accepted = ref(true);
 | 插槽      | 说明             |
 | --------- | ---------------- |
 | `default` | 自定义标签内容。 |
-
-## 示例
-
-- `BasicDemo.vue`：基础用法

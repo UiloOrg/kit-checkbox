@@ -6,17 +6,12 @@ Boolean selection control with indeterminate, label slot and disabled state.
 
 - Category：Form
 - Since：0.1.0
+- Repository：[UiloOrg/kit-checkbox](https://github.com/UiloOrg/kit-checkbox)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-checkbox
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-checkbox/style.css';
 ```
 
 ## Usage
@@ -34,8 +29,11 @@ const accepted = ref(true);
   <div class="demo">
     <UCheckbox v-model="accepted" label="I have read and agree to the developer agreement" />
     <UCheckbox v-model="accepted">Custom slot label</UCheckbox>
+    <UCheckbox :model-value="false" label="Unchecked" />
     <UCheckbox :model-value="false" indeterminate label="Partially selected" />
-    <UCheckbox :model-value="true" disabled label="Locked" />
+    <UCheckbox :model-value="true" disabled label="Disabled checked" />
+    <UCheckbox :model-value="false" disabled label="Disabled unchecked" />
+    <UCheckbox :model-value="false" disabled indeterminate label="Disabled partial" />
   </div>
 </template>
 
@@ -46,6 +44,10 @@ const accepted = ref(true);
 }
 </style>
 ```
+
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
 
 ## API
 
@@ -72,7 +74,3 @@ const accepted = ref(true);
 | Slot      | Description           |
 | --------- | --------------------- |
 | `default` | Custom label content. |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage

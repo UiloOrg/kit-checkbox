@@ -52,6 +52,7 @@ const onChange = (event: Event): void => {
 .u-checkbox {
   display: inline-flex;
   align-items: center;
+  min-height: var(--uilo-control-height-md);
   gap: var(--uilo-space-2);
   color: var(--uilo-color-text-primary);
   font-family: var(--uilo-font-sans);
@@ -74,17 +75,33 @@ const onChange = (event: Event): void => {
 }
 
 .u-checkbox__box {
+  --checkbox-mark: var(--uilo-color-action-primary-fg);
+
+  position: relative;
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: 16px;
   height: 16px;
   border: 1px solid var(--uilo-color-border-input);
-  border-radius: var(--uilo-radius-sm);
+  border-radius: var(--uilo-radius-xs);
   background: var(--uilo-color-bg-surface);
-  transition:
-    background-color var(--uilo-duration-fast) var(--uilo-ease-out),
-    border-color var(--uilo-duration-fast) var(--uilo-ease-out);
+}
+
+.u-checkbox__box::before {
+  position: absolute;
+  inset: calc(-1 * var(--uilo-space-2));
+  content: '';
+}
+
+.u-checkbox:hover .u-checkbox__box {
+  border-color: var(--uilo-color-border-strong);
+}
+
+.u-checkbox__input:active + .u-checkbox__box {
+  border-color: var(--uilo-color-border-strong);
+  background: var(--uilo-color-bg-subtle);
 }
 
 .u-checkbox__input:checked + .u-checkbox__box,
@@ -93,11 +110,23 @@ const onChange = (event: Event): void => {
   background: var(--uilo-color-action-primary);
 }
 
+.u-checkbox__input:checked:hover + :where(.u-checkbox__box),
+.u-checkbox__input:indeterminate:hover + :where(.u-checkbox__box) {
+  border-color: var(--uilo-color-action-primary-hover);
+  background: var(--uilo-color-action-primary-hover);
+}
+
+.u-checkbox__input:checked:active + :where(.u-checkbox__box),
+.u-checkbox__input:indeterminate:active + :where(.u-checkbox__box) {
+  border-color: var(--uilo-color-action-primary-pressed);
+  background: var(--uilo-color-action-primary-pressed);
+}
+
 :where(.u-checkbox__input:checked) + .u-checkbox__box::after {
   width: 8px;
   height: 4px;
-  border-left: 1.5px solid var(--uilo-color-action-primary-fg);
-  border-bottom: 1.5px solid var(--uilo-color-action-primary-fg);
+  border-left: 1.5px solid var(--checkbox-mark);
+  border-bottom: 1.5px solid var(--checkbox-mark);
   content: '';
   transform: translateY(-1px) rotate(-45deg);
 }
@@ -105,7 +134,7 @@ const onChange = (event: Event): void => {
 :where(.u-checkbox__input:indeterminate) + .u-checkbox__box::after {
   width: 8px;
   height: 1.5px;
-  background: var(--uilo-color-action-primary-fg);
+  background: var(--checkbox-mark);
   content: '';
 }
 
@@ -115,7 +144,9 @@ const onChange = (event: Event): void => {
 }
 
 .u-checkbox.is-disabled .u-checkbox__box {
-  background: var(--uilo-color-bg-subtle);
+  --checkbox-mark: var(--uilo-color-text-muted);
+
   border-color: var(--uilo-color-border-default);
+  background: var(--uilo-color-bg-subtle);
 }
 </style>
