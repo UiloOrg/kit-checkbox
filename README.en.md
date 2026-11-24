@@ -1,6 +1,8 @@
 # UCheckbox Checkbox
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-checkbox/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Boolean selection control with indeterminate, label slot and disabled state.
 
@@ -27,13 +29,34 @@ const accepted = ref(true);
 
 <template>
   <div class="demo">
-    <UCheckbox v-model="accepted" label="I have read and agree to the developer agreement" />
-    <UCheckbox v-model="accepted">Custom slot label</UCheckbox>
-    <UCheckbox :model-value="false" label="Unchecked" />
-    <UCheckbox :model-value="false" indeterminate label="Partially selected" />
-    <UCheckbox :model-value="true" disabled label="Disabled checked" />
-    <UCheckbox :model-value="false" disabled label="Disabled unchecked" />
-    <UCheckbox :model-value="false" disabled indeterminate label="Disabled partial" />
+    <section class="demo-item">
+      <h3 class="demo-item__title">Checkbox</h3>
+      <UCheckbox v-model="accepted" label="I have read and agree to the developer agreement" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Checkbox 2</h3>
+      <UCheckbox v-model="accepted">Custom slot label</UCheckbox>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Unchecked</h3>
+      <UCheckbox :model-value="false" label="Unchecked" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Partial</h3>
+      <UCheckbox :model-value="false" indeterminate label="Partially selected" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Disabled</h3>
+      <UCheckbox :model-value="true" disabled label="Disabled checked" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Disabled 2</h3>
+      <UCheckbox :model-value="false" disabled label="Disabled unchecked" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Partial 2</h3>
+      <UCheckbox :model-value="false" disabled indeterminate label="Disabled partial" />
+    </section>
   </div>
 </template>
 
@@ -41,6 +64,21 @@ const accepted = ref(true);
 .demo {
   display: grid;
   gap: var(--uilo-space-2);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
 }
 </style>
 ```
@@ -71,6 +109,6 @@ const accepted = ref(true);
 
 ### Slots
 
-| Slot      | Description           |
-| --------- | --------------------- |
-| `default` | Custom label content. |
+| Slot      | Payload | Description           |
+| --------- | ------- | --------------------- |
+| `default` | —       | Custom label content. |
