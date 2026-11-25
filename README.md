@@ -1,22 +1,22 @@
-# UCheckbox 复选框
+# UCheckbox Checkbox
 
-简体中文 | [English](https://github.com/UiloOrg/kit-checkbox/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-checkbox/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-布尔选择控件，支持半选、标签插槽与禁用。
+Boolean selection control with indeterminate, label slot and disabled state.
 
-- 分类：表单
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-checkbox](https://github.com/UiloOrg/kit-checkbox)
+- Category：Form
+- Since：0.1.0
+- Repository：[UiloOrg/kit-checkbox](https://github.com/UiloOrg/kit-checkbox)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-checkbox
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -30,32 +30,32 @@ const accepted = ref(true);
 <template>
   <div class="demo">
     <section class="demo-item">
-      <h3 class="demo-item__title">基础复选框</h3>
-      <UCheckbox v-model="accepted" label="我已阅读并同意开发者协议" />
+      <h3 class="demo-item__title">Checkbox</h3>
+      <UCheckbox v-model="accepted" label="I have read and agree to the developer agreement" />
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">自定义内容</h3>
-      <UCheckbox v-model="accepted">自定义插槽标签</UCheckbox>
+      <h3 class="demo-item__title">Checkbox 2</h3>
+      <UCheckbox v-model="accepted">Custom slot label</UCheckbox>
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">未选中</h3>
-      <UCheckbox :model-value="false" label="未选中" />
+      <h3 class="demo-item__title">Unchecked</h3>
+      <UCheckbox :model-value="false" label="Unchecked" />
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">部分选中</h3>
-      <UCheckbox :model-value="false" indeterminate label="部分选中" />
+      <h3 class="demo-item__title">Partial</h3>
+      <UCheckbox :model-value="false" indeterminate label="Partially selected" />
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">禁用选中</h3>
-      <UCheckbox :model-value="true" disabled label="禁用已选中" />
+      <h3 class="demo-item__title">Disabled</h3>
+      <UCheckbox :model-value="true" disabled label="Disabled checked" />
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">禁用未选中</h3>
-      <UCheckbox :model-value="false" disabled label="禁用未选中" />
+      <h3 class="demo-item__title">Disabled 2</h3>
+      <UCheckbox :model-value="false" disabled label="Disabled unchecked" />
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">禁用部分选中</h3>
-      <UCheckbox :model-value="false" disabled indeterminate label="禁用部分选中" />
+      <h3 class="demo-item__title">Partial 2</h3>
+      <UCheckbox :model-value="false" disabled indeterminate label="Disabled partial" />
     </section>
   </div>
 </template>
@@ -83,32 +83,32 @@ const accepted = ref(true);
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
+- `BasicDemo.en-US.vue`: Basic usage
 
 ## API
 
-### 属性
+### Props
 
-| 属性             | 类型      | 默认值  | 说明        |
-| ---------------- | --------- | ------- | ----------- |
-| `modelValue?`    | `boolean` | `false` | 选中状态。  |
-| `label?`         | `string`  | `—`     | 标签文本。  |
-| `indeterminate?` | `boolean` | `false` | 半选状态。  |
-| `disabled?`      | `boolean` | `false` | 是否禁用。  |
-| `id?`            | `string`  | `—`     | 原生 id。   |
-| `name?`          | `string`  | `—`     | 原生 name。 |
+| Prop             | Type      | Default | Description                      |
+| ---------------- | --------- | ------- | -------------------------------- |
+| `modelValue?`    | `boolean` | `false` | Checked state.                   |
+| `label?`         | `string`  | `—`     | Label text.                      |
+| `indeterminate?` | `boolean` | `false` | Indeterminate state.             |
+| `disabled?`      | `boolean` | `false` | Whether interaction is disabled. |
+| `id?`            | `string`  | `—`     | Native id.                       |
+| `name?`          | `string`  | `—`     | Native name.                     |
 
-### 事件
+### Events
 
-| 事件                | 参数               | 说明               |
-| ------------------- | ------------------ | ------------------ |
-| `update:modelValue` | `[value: boolean]` | 选中状态变化。     |
-| `change`            | `[value: boolean]` | 用户操作后的状态。 |
+| Event               | Payload            | Description                             |
+| ------------------- | ------------------ | --------------------------------------- |
+| `update:modelValue` | `[value: boolean]` | Emitted when the checked state changes. |
+| `change`            | `[value: boolean]` | State after user interaction.           |
 
-### 插槽
+### Slots
 
-| 插槽      | 参数 | 说明             |
-| --------- | ---- | ---------------- |
-| `default` | —    | 自定义标签内容。 |
+| Slot      | Payload | Description           |
+| --------- | ------- | --------------------- |
+| `default` | —       | Custom label content. |
