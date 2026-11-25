@@ -3,4 +3,4 @@ export type {
   Props as CheckboxProps,
   Emits as CheckboxEmits,
   Slots as CheckboxSlots,
-} from './checkbox.types';
+} from './UCheckbox.vue';
