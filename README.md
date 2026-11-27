@@ -9,6 +9,7 @@ Boolean selection control with indeterminate, label slot and disabled state.
 - Category：Form
 - Since：0.1.0
 - Repository：[UiloOrg/kit-checkbox](https://github.com/UiloOrg/kit-checkbox)
+- Documentation：[uilo.dev/components/checkbox](https://uilo.dev/components/checkbox)
 
 ## Install
 
@@ -17,6 +18,12 @@ pnpm add @uilo/kit-checkbox
 ```
 
 ## Usage
+
+```ts
+import { UCheckbox } from '@uilo/kit-checkbox';
+```
+
+## Examples
 
 ```vue
 <script setup lang="ts">
@@ -82,10 +89,6 @@ const accepted = ref(true);
 }
 </style>
 ```
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
 
 ## API
 

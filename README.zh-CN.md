@@ -9,6 +9,7 @@
 - 分类：表单
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-checkbox](https://github.com/UiloOrg/kit-checkbox)
+- 文档：[uilo.dev/zh-CN/components/checkbox](https://uilo.dev/zh-CN/components/checkbox)
 
 ## 安装
 
@@ -17,6 +18,12 @@ pnpm add @uilo/kit-checkbox
 ```
 
 ## 使用
+
+```ts
+import { UCheckbox } from '@uilo/kit-checkbox';
+```
+
+## 示例
 
 ```vue
 <script setup lang="ts">
@@ -82,10 +89,6 @@ const accepted = ref(true);
 }
 </style>
 ```
-
-## 示例
-
-- `BasicDemo.vue`：基础用法
 
 ## API
 
