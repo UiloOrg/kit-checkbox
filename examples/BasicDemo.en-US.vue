@@ -4,37 +4,22 @@ import { ref } from 'vue';
 import { UCheckbox } from '@uilo/kit-checkbox';
 
 const accepted = ref(true);
+const notified = ref(false);
 </script>
 
 <template>
   <div class="demo">
     <section class="demo-item">
-      <h3 class="demo-item__title">Checkbox</h3>
+      <h3 class="demo-item__title">Basic checkbox</h3>
       <UCheckbox v-model="accepted" label="I have read and agree to the developer agreement" />
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">Checkbox 2</h3>
-      <UCheckbox v-model="accepted">Custom slot label</UCheckbox>
+      <h3 class="demo-item__title">Custom label</h3>
+      <UCheckbox v-model="notified">Receive release and security notifications</UCheckbox>
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Unchecked</h3>
       <UCheckbox :model-value="false" label="Unchecked" />
-    </section>
-    <section class="demo-item">
-      <h3 class="demo-item__title">Partial</h3>
-      <UCheckbox :model-value="false" indeterminate label="Partially selected" />
-    </section>
-    <section class="demo-item">
-      <h3 class="demo-item__title">Disabled</h3>
-      <UCheckbox :model-value="true" disabled label="Disabled checked" />
-    </section>
-    <section class="demo-item">
-      <h3 class="demo-item__title">Disabled 2</h3>
-      <UCheckbox :model-value="false" disabled label="Disabled unchecked" />
-    </section>
-    <section class="demo-item">
-      <h3 class="demo-item__title">Partial 2</h3>
-      <UCheckbox :model-value="false" disabled indeterminate label="Disabled partial" />
     </section>
   </div>
 </template>
@@ -48,7 +33,6 @@ const accepted = ref(true);
 .demo-item {
   display: grid;
   justify-items: start;
-  flex: 1 1 100%;
   gap: var(--uilo-space-2);
   min-width: 0;
 }

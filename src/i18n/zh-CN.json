@@ -1,4 +1,7 @@
 {
   "meta.title": "复选框",
-  "meta.description": "布尔选择控件，支持半选、标签插槽与禁用。"
+  "meta.description": "布尔选择控件，支持半选、只读、尺寸、原生表单属性、标签插槽与禁用。",
+  "examples.BasicDemo": "基础用法",
+  "examples.StatesDemo": "状态",
+  "examples.SizesDemo": "尺寸"
 }

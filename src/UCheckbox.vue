@@ -2,10 +2,16 @@
 /** 复选框属性。 */
 export interface Props {
   /**
-   * 选中状态。
-   * @default false
+   * 选中状态；传入时受控。
+   * @en Checked state; controlled when provided.
    */
   modelValue?: boolean;
+  /**
+   * 默认选中状态。
+   * @default false
+   * @en Default checked state.
+   */
+  defaultChecked?: boolean;
   /** 标签文本。 */
   label?: string;
   /**
@@ -22,6 +28,19 @@ export interface Props {
   id?: string;
   /** 原生 name。 */
   name?: string;
+  /** 原生 value。 */
+  value?: string;
+  /** 原生 required。 */
+  required?: boolean;
+  /** 只读。 */
+  readonly?: boolean;
+  /** 屏幕阅读器名称。 */
+  ariaLabel?: string;
+  /**
+   * 尺寸。
+   * @default 'md'
+   */
+  size?: 'sm' | 'md' | 'lg';
 }
 
 /** 复选框事件。 */
@@ -40,19 +59,27 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 
 const props = withDefaults(defineProps<Props>(), {
-  modelValue: false,
+  modelValue: undefined,
+  defaultChecked: false,
   label: '',
   indeterminate: false,
   disabled: false,
+  value: '',
+  required: false,
+  readonly: false,
+  ariaLabel: '',
+  size: 'md',
 });
 
 const emit = defineEmits<Emits>();
 defineSlots<Slots>();
 
 const input = ref<HTMLInputElement>();
+const innerChecked = ref(props.defaultChecked);
+const checked = computed(() => props.modelValue ?? innerChecked.value);
 
 const syncIndeterminate = (): void => {
   if (input.value) input.value.indeterminate = props.indeterminate;
@@ -62,22 +89,34 @@ watch(() => props.indeterminate, syncIndeterminate);
 onMounted(syncIndeterminate);
 
 const onChange = (event: Event): void => {
-  const checked = (event.target as HTMLInputElement).checked;
-  emit('update:modelValue', checked);
-  emit('change', checked);
+  const target = event.target as HTMLInputElement;
+  if (props.readonly) {
+    target.checked = checked.value;
+    return;
+  }
+  if (props.modelValue === undefined) innerChecked.value = target.checked;
+  emit('update:modelValue', target.checked);
+  emit('change', target.checked);
 };
 </script>
 
 <template>
-  <label class="u-checkbox" :class="{ 'is-disabled': disabled }">
+  <label
+    class="u-checkbox"
+    :class="[`u-checkbox--${size}`, { 'is-disabled': disabled, 'is-readonly': readonly }]"
+  >
     <input
       :id="id"
       ref="input"
       class="u-checkbox__input"
       type="checkbox"
       :name="name"
-      :checked="modelValue"
+      :value="value"
+      :checked="checked"
       :disabled="disabled"
+      :required="required"
+      :aria-label="ariaLabel || undefined"
+      :aria-readonly="readonly ? 'true' : undefined"
       @change="onChange"
     />
     <span class="u-checkbox__box" aria-hidden="true" />
@@ -103,6 +142,31 @@ const onChange = (event: Event): void => {
 .u-checkbox.is-disabled {
   color: var(--uilo-color-text-muted);
   cursor: not-allowed;
+}
+
+.u-checkbox.is-readonly {
+  cursor: default;
+}
+
+.u-checkbox--sm {
+  min-height: var(--uilo-control-height-sm);
+  gap: var(--uilo-space-1);
+  font-size: var(--uilo-font-size-12);
+}
+
+.u-checkbox--sm .u-checkbox__box {
+  width: 14px;
+  height: 14px;
+}
+
+.u-checkbox--lg {
+  min-height: var(--uilo-control-height-lg);
+  font-size: var(--uilo-font-size-14);
+}
+
+.u-checkbox--lg .u-checkbox__box {
+  width: 20px;
+  height: 20px;
 }
 
 .u-checkbox__input {

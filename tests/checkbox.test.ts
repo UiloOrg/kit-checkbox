@@ -21,4 +21,34 @@ describe('UCheckbox', () => {
     const wrapper = mount(UCheckbox, { props: { disabled: true } });
     expect(wrapper.find('input').attributes('disabled')).toBeDefined();
   });
+
+  it('非受控 defaultChecked 与只读', async () => {
+    const wrapper = mount(UCheckbox, { props: { defaultChecked: false } });
+    await wrapper.find('input').setValue(true);
+    expect(wrapper.find('input').element.checked).toBe(true);
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([true]);
+
+    const readonly = mount(UCheckbox, { props: { modelValue: true, readonly: true } });
+    await readonly.find('input').setValue(false);
+    expect(readonly.emitted('update:modelValue')).toBeUndefined();
+    expect((readonly.find('input').element as HTMLInputElement).checked).toBe(true);
+  });
+
+  it('尺寸与原生表单属性', () => {
+    const wrapper = mount(UCheckbox, {
+      props: {
+        size: 'lg',
+        name: 'agree',
+        value: 'yes',
+        required: true,
+        ariaLabel: '同意协议',
+      },
+    });
+    expect(wrapper.classes()).toContain('u-checkbox--lg');
+    const input = wrapper.find('input');
+    expect(input.attributes('name')).toBe('agree');
+    expect(input.attributes('value')).toBe('yes');
+    expect(input.attributes('required')).toBeDefined();
+    expect(input.attributes('aria-label')).toBe('同意协议');
+  });
 });
