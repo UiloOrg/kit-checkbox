@@ -163,15 +163,15 @@ const checked = ref(true);
 | ----------------- | ---------------------- | ------- | ---------------------- |
 | `modelValue?`     | `boolean`              | `—`     | 选中状态；传入时受控。 |
 | `defaultChecked?` | `boolean`              | `false` | 默认选中状态。         |
-| `label?`          | `string`               | `—`     | 标签文本。             |
+| `label?`          | `string`               | `''`    | 标签文本。             |
 | `indeterminate?`  | `boolean`              | `false` | 半选状态。             |
 | `disabled?`       | `boolean`              | `false` | 是否禁用。             |
 | `id?`             | `string`               | `—`     | 原生 id。              |
 | `name?`           | `string`               | `—`     | 原生 name。            |
-| `value?`          | `string`               | `—`     | 原生 value。           |
-| `required?`       | `boolean`              | `—`     | 原生 required。        |
-| `readonly?`       | `boolean`              | `—`     | 只读。                 |
-| `ariaLabel?`      | `string`               | `—`     | 屏幕阅读器名称。       |
+| `value?`          | `string`               | `''`    | 原生 value。           |
+| `required?`       | `boolean`              | `false` | 原生 required。        |
+| `readonly?`       | `boolean`              | `false` | 只读。                 |
+| `ariaLabel?`      | `string`               | `''`    | 屏幕阅读器名称。       |
 | `size?`           | `'sm' \| 'md' \| 'lg'` | `'md'`  | 尺寸。                 |
 
 ### 事件

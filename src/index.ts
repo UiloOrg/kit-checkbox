@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UCheckbox } from './UCheckbox.vue';
 export type {
   Props as CheckboxProps,

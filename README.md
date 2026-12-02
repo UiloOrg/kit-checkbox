@@ -163,15 +163,15 @@ const checked = ref(true);
 | ----------------- | ---------------------- | ------- | ---------------------------------------- |
 | `modelValue?`     | `boolean`              | `—`     | Checked state; controlled when provided. |
 | `defaultChecked?` | `boolean`              | `false` | Default checked state.                   |
-| `label?`          | `string`               | `—`     | Label text.                              |
+| `label?`          | `string`               | `''`    | Label text.                              |
 | `indeterminate?`  | `boolean`              | `false` | Indeterminate state.                     |
 | `disabled?`       | `boolean`              | `false` | Whether interaction is disabled.         |
 | `id?`             | `string`               | `—`     | Native id.                               |
 | `name?`           | `string`               | `—`     | Native name.                             |
-| `value?`          | `string`               | `—`     | Native value.                            |
-| `required?`       | `boolean`              | `—`     | Whether the native input is required.    |
-| `readonly?`       | `boolean`              | `—`     | Whether the checkbox is readonly.        |
-| `ariaLabel?`      | `string`               | `—`     | Accessible name for screen readers.      |
+| `value?`          | `string`               | `''`    | Native value.                            |
+| `required?`       | `boolean`              | `false` | Whether the native input is required.    |
+| `readonly?`       | `boolean`              | `false` | Whether the checkbox is readonly.        |
+| `ariaLabel?`      | `string`               | `''`    | Accessible name for screen readers.      |
 | `size?`           | `'sm' \| 'md' \| 'lg'` | `'md'`  | Size.                                    |
 
 ### Events

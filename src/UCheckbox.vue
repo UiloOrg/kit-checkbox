@@ -59,9 +59,10 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps, useComponentSize } from '@uilo/kit-config';
 import { computed, onMounted, ref, watch } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   modelValue: undefined,
   defaultChecked: false,
   label: '',
@@ -73,8 +74,11 @@ const props = withDefaults(defineProps<Props>(), {
   ariaLabel: '',
   size: 'md',
 });
-
 const emit = defineEmits<Emits>();
+
+const props = useComponentProps('UCheckbox', rawProps);
+const resolvedSize = useComponentSize(props, ['sm', 'md', 'lg'], 'UCheckbox');
+
 defineSlots<Slots>();
 
 const input = ref<HTMLInputElement>();
@@ -103,7 +107,7 @@ const onChange = (event: Event): void => {
 <template>
   <label
     class="u-checkbox"
-    :class="[`u-checkbox--${size}`, { 'is-disabled': disabled, 'is-readonly': readonly }]"
+    :class="[`u-checkbox--${resolvedSize}`, { 'is-disabled': disabled, 'is-readonly': readonly }]"
   >
     <input
       :id="id"
