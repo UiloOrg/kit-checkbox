@@ -134,7 +134,7 @@ const onChange = (event: Event): void => {
 .u-checkbox {
   display: inline-flex;
   align-items: center;
-  min-height: var(--uilo-control-height-md);
+  min-height: max(var(--uilo-control-height-md), var(--uilo-control-height-touch-min));
   gap: var(--uilo-space-2);
   color: var(--uilo-color-text-primary);
   font-family: var(--uilo-font-sans);
@@ -153,7 +153,7 @@ const onChange = (event: Event): void => {
 }
 
 .u-checkbox--sm {
-  min-height: var(--uilo-control-height-sm);
+  min-height: max(var(--uilo-control-height-sm), var(--uilo-control-height-touch-min));
   gap: var(--uilo-space-1);
   font-size: var(--uilo-font-size-12);
 }
@@ -164,7 +164,7 @@ const onChange = (event: Event): void => {
 }
 
 .u-checkbox--lg {
-  min-height: var(--uilo-control-height-lg);
+  min-height: max(var(--uilo-control-height-lg), var(--uilo-control-height-touch-min));
   font-size: var(--uilo-font-size-14);
 }
 
