@@ -245,11 +245,6 @@ const onChange = (event: Event): void => {
   content: '';
 }
 
-.u-checkbox__input:focus-visible + .u-checkbox__box {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
-}
-
 .u-checkbox.is-disabled .u-checkbox__box {
   --checkbox-mark: var(--uilo-color-text-muted);
 
