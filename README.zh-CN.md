@@ -16,7 +16,7 @@
 - 分类：表单
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-checkbox](https://github.com/UiloOrg/kit-checkbox)
-- 文档：[uilo.dev/zh-CN/components/checkbox](https://uilo.dev/zh-CN/components/checkbox)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/checkbox](https://uiloorg.github.io/kit/zh-CN/components/checkbox)
 
 ## 安装
 
