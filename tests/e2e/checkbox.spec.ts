@@ -48,5 +48,21 @@ test('checkbox：状态、点击区、尺寸与禁用对比度', async ({ page }
   await expect(sizes.locator('.u-checkbox--lg')).toHaveCount(1);
   await captureStep(page, testInfo, '05-sizes');
 
+  const readonly = checkbox(states, '只读已选中');
+  const readonlyInput = readonly.locator('input');
+  await expect(readonlyInput).toHaveAttribute('aria-readonly', 'true');
+  await expect(readonlyInput).toBeChecked();
+  await readonly.scrollIntoViewIfNeeded();
+  await captureStep(page, testInfo, '06-readonly-before', {
+    selector: '#states .u-checkbox.is-readonly',
+    kind: 'before',
+  });
+  await readonly.click();
+  await expect(readonlyInput).toBeChecked();
+  await captureStep(page, testInfo, '07-readonly-after', {
+    selector: '#states .u-checkbox.is-readonly',
+    kind: 'after',
+  });
+
   expect(errors).toEqual([]);
 });
