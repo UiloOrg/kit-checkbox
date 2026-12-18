@@ -1,6 +1,7 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 
+import { UCheckbox as UCheckboxFromIndex } from '../src';
 import UCheckbox from '../src/UCheckbox.vue';
 
 describe('UCheckbox', () => {
@@ -50,5 +51,9 @@ describe('UCheckbox', () => {
     expect(input.attributes('value')).toBe('yes');
     expect(input.attributes('required')).toBeDefined();
     expect(input.attributes('aria-label')).toBe('同意协议');
+  });
+
+  it('包入口导出组件', () => {
+    expect(UCheckboxFromIndex).toBe(UCheckbox);
   });
 });
