@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-checkbox/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 布尔选择控件，支持半选、只读、尺寸、原生表单属性、标签插槽与禁用。
 
 - 分类：表单
