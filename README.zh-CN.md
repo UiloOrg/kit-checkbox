@@ -12,7 +12,6 @@
 布尔选择控件，支持半选、只读、尺寸、原生表单属性、标签插槽与禁用。
 
 - 分类：表单
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-checkbox](https://github.com/UiloOrg/kit-checkbox)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/checkbox](https://uiloorg.github.io/kit/zh-CN/components/checkbox)
 

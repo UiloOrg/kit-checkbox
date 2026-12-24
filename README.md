@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-checkbox/blob/main/READM
 Boolean selection control with indeterminate, readonly, sizes, native form attributes, label slot and disabled state.
 
 - Category: Form
-- Since: 0.1.0
 - Repository: [UiloOrg/kit-checkbox](https://github.com/UiloOrg/kit-checkbox)
 - Documentation: [uiloorg.github.io/kit/components/checkbox](https://uiloorg.github.io/kit/components/checkbox)
 
