@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-checkbox",
   "version": "1.0.0",
-  "description": "Uilo base-vue UCheckbox 组件",
+  "description": "UCheckbox component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
