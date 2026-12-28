@@ -1,4 +1,6 @@
-## 0.2.0 (2026-12-09)
+## [1.0.1](https://github.com/UiloOrg/kit-checkbox/compare/v1.0.0...v1.0.1) (2026-12-28)
+
+## [1.0.0](https://github.com/UiloOrg/kit-checkbox/compare/a5e499a8307236953038e94f2d705631b57d0497...v1.0.0) (2026-12-25)
 
 ### 新功能
 
@@ -6,7 +8,9 @@
 * **config:** 接入 componentsDefault 全局默认配置 ([fb46ba4](https://github.com/UiloOrg/kit-checkbox/commit/fb46ba448081cfaadddf082a3d5fa3d29c394faa))
 * **form:** 完善 checkbox 组件实现、示例与文档 ([c7ca10f](https://github.com/UiloOrg/kit-checkbox/commit/c7ca10f889f6153b12f604d118fb290a18b30acc))
 * **mobile:** 适配移动端触控与尺寸 ([db05254](https://github.com/UiloOrg/kit-checkbox/commit/db05254158fff0161bcbe4639fb5e48b3ace55bc))
+* 接入 conventional-changelog 双语更新日志 ([98acb3d](https://github.com/UiloOrg/kit-checkbox/commit/98acb3d6be79f86d779a820389f44d6d53a7420e))
 * 独立 checkbox 组件仓 ([a5e499a](https://github.com/UiloOrg/kit-checkbox/commit/a5e499a8307236953038e94f2d705631b57d0497))
+* 适配响应式单位、移动端交互与品牌资源 ([9706e17](https://github.com/UiloOrg/kit-checkbox/commit/9706e17233849f79a45d1af21be6ad53ba41f3c4))
 
 ### 缺陷修复
 
